@@ -1,0 +1,122 @@
+; Pure Kotoba S-form Companion Ontology for cloud-itonami/app-itonami-cloud-itonami-isco-2143
+; Conforms to kotoba/oac/v1 S-form (zero EDN reader tags, Data != Authority).
+; Primary executable OSDK SSOT: osdk/ontology.mts + osdk/runtime.mts
+
+(ontology cloud.itonami.envengisco2143.ontology
+  (:version 1)
+  (:schema-version "kotoba/oac/v1")
+  (:status :active-companion)
+  (:as-of "2026-12-15")
+  (:authority "cloud-itonami/app-itonami-cloud-itonami-isco-2143")
+  (:iri-base "https://itonami.cloud/ns/enveng-isco-2143#")
+
+  (class :enveng-isco-2143/RemediationPlan
+    (:extends [:kotoba/Resource])
+    (:implements [:enveng-isco-2143/DomainGovernedArtifact])
+    (:primary-key :enveng-isco-2143/entityId)
+    (:required [:enveng-isco-2143/entityId :enveng-isco-2143/planTitle :enveng-isco-2143/draftStatus :enveng-isco-2143/pollutantType :enveng-isco-2143/estimatedCost])
+    (:invariant "A RemediationPlan must never transition to approved status without a licensed engineer sign-off recorded in the AuditLedgerEntry.")
+    (:meaning "governor"))
+
+  (class :enveng-isco-2143/SiteAssessment
+    (:extends [:kotoba/Resource])
+    (:implements [:enveng-isco-2143/DomainGovernedArtifact])
+    (:primary-key :enveng-isco-2143/entityId)
+    (:required [:enveng-isco-2143/entityId :enveng-isco-2143/siteName :enveng-isco-2143/assessmentDate :enveng-isco-2143/contaminationLevel :enveng-isco-2143/isContaminated :enveng-isco-2143/notes])
+    (:invariant "SiteAssessment contaminationLevel values must be non-negative and derived from measurement probes, never manually entered.")
+    (:meaning "actor"))
+
+  (class :enveng-isco-2143/RegulatoryRisk
+    (:extends [:kotoba/Resource])
+    (:implements [:enveng-isco-2143/DomainGovernedArtifact])
+    (:primary-key :enveng-isco-2143/entityId)
+    (:required [:enveng-isco-2143/entityId :enveng-isco-2143/riskDescription :enveng-isco-2143/severityScore :enveng-isco-2143/regulationCode :enveng-isco-2143/isEscalated :enveng-isco-2143/flaggedAt])
+    (:invariant "Every RegulatoryRisk with severityScore >= 4 must have isEscalated set to true before any downstream action is permitted.")
+    (:meaning "governor"))
+
+  (class :enveng-isco-2143/ReviewSession
+    (:extends [:kotoba/Resource])
+    (:implements [:enveng-isco-2143/DomainGovernedArtifact])
+    (:primary-key :enveng-isco-2143/entityId)
+    (:required [:enveng-isco-2143/entityId :enveng-isco-2143/sessionTitle :enveng-isco-2143/scheduledDate :enveng-isco-2143/attendeeCount :enveng-isco-2143/isConfirmed :enveng-isco-2143/agenda])
+    (:invariant "Once an AuditLedgerEntry has isImmutable set to true, no subsequent entry may reference or contradict its payloadHash.")
+    (:meaning "governor"))
+
+  (class :enveng-isco-2143/AuditLedgerEntry
+    (:extends [:kotoba/Resource])
+    (:implements [:enveng-isco-2143/DomainGovernedArtifact])
+    (:primary-key :enveng-isco-2143/entityId)
+    (:required [:enveng-isco-2143/entityId :enveng-isco-2143/actionType :enveng-isco-2143/actorId :enveng-isco-2143/payloadHash :enveng-isco-2143/recordedAt :enveng-isco-2143/isImmutable])
+    (:invariant "No actor action may execute if any active GovernorPolicy with constraintType hard-exclusion applies to the target object.")
+    (:meaning "governor"))
+
+  (class :enveng-isco-2143/GovernorPolicy
+    (:extends [:kotoba/Resource])
+    (:implements [:enveng-isco-2143/DomainGovernedArtifact])
+    (:primary-key :enveng-isco-2143/entityId)
+    (:required [:enveng-isco-2143/entityId :enveng-isco-2143/policyName :enveng-isco-2143/constraintType :enveng-isco-2143/isActive :enveng-isco-2143/priority :enveng-isco-2143/lastModifiedAt])
+    (:invariant "Data != Authority; requires VALIDATE_ONLY before execution.")
+    (:meaning "A policy rule enforced by the independent Governor to constrain actor behavior and scope."))
+
+  (relation :enveng-isco-2143/planCoversSite
+    (:from :enveng-isco-2143/RemediationPlan)
+    (:to :enveng-isco-2143/SiteAssessment)
+    (:foreign-key :enveng-isco-2143/entityId))
+
+  (relation :enveng-isco-2143/riskRelatedToPlan
+    (:from :enveng-isco-2143/RegulatoryRisk)
+    (:to :enveng-isco-2143/RemediationPlan)
+    (:foreign-key :enveng-isco-2143/entityId))
+
+  (relation :enveng-isco-2143/sessionReviewsPlan
+    (:from :enveng-isco-2143/ReviewSession)
+    (:to :enveng-isco-2143/RemediationPlan)
+    (:foreign-key :enveng-isco-2143/entityId))
+
+  (relation :enveng-isco-2143/ledgerRecordsAction
+    (:from :enveng-isco-2143/AuditLedgerEntry)
+    (:to :enveng-isco-2143/RemediationPlan)
+    (:foreign-key :enveng-isco-2143/entityId))
+
+  (relation :enveng-isco-2143/policyConstrainsRisk
+    (:from :enveng-isco-2143/GovernorPolicy)
+    (:to :enveng-isco-2143/RegulatoryRisk)
+    (:foreign-key :enveng-isco-2143/entityId))
+
+  (action :enveng-isco-2143/draft-remediation-plan
+    (:target :enveng-isco-2143/RemediationPlan)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Creates a new draft remediation plan based on site assessment data and pollutant analysis."))
+
+  (action :enveng-isco-2143/log-site-data
+    (:target :enveng-isco-2143/SiteAssessment)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Records new environmental measurement data and observations for a site assessment."))
+
+  (action :enveng-isco-2143/flag-regulatory-risk
+    (:target :enveng-isco-2143/RegulatoryRisk)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Identifies and records a regulatory compliance risk, automatically escalating to a licensed engineer."))
+
+  (action :enveng-isco-2143/request-review-session
+    (:target :enveng-isco-2143/ReviewSession)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Proposes scheduling a review session for engineer or regulator sign-off on artifacts."))
+
+  (action :enveng-isco-2143/append-audit-entry
+    (:target :enveng-isco-2143/AuditLedgerEntry)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Appends an immutable entry to the audit ledger recording a state transition or decision."))
+
+  (action :enveng-isco-2143/activate-governor-policy
+    (:target :enveng-isco-2143/GovernorPolicy)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Enables or disables a Governor policy rule constraining actor behavior."))
+
+)
