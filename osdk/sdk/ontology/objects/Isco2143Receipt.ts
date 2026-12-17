@@ -1,7 +1,7 @@
 import type { PropertyDef as $PropertyDef } from '@osdk/client';
 import { $osdkMetadata } from '../../OntologyMetadata.js';
 import type { $ExpectedClientVersion } from '../../OntologyMetadata.js';
-import type { RemediationPlan } from './RemediationPlan.js';
+import type { Isco2143SchemeEntry } from './Isco2143SchemeEntry.js';
 import type {
   PropertyKeys as $PropertyKeys,
   ObjectTypeDefinition as $ObjectTypeDefinition,
@@ -15,38 +15,34 @@ import type {
   SingleLinkAccessor as $SingleLinkAccessor,
 } from '@osdk/client';
 
-export namespace SiteAssessment {
+export namespace Isco2143Receipt {
   export type PropertyKeys =
-    | 'assessmentDate'
-    | 'contaminationLevel'
+    | 'canonicalTargetId'
     | 'createdAt'
     | 'egressPermitted'
-    | 'entityId'
     | 'executionMode'
     | 'governanceStatus'
-    | 'isContaminated'
-    | 'notes'
-    | 'siteName'
+    | 'ontologyVerificationState'
+    | 'receiptId'
+    | 'repositoryAnchorId'
+    | 'rootCid'
+    | 'schemeEntryId'
+    | 'storageBackend'
     | 'updatedAt'
-    | 'validationDigest';
+    | 'validationDigest'
+    | 'verifiedAt';
 
   export interface Links {
-    readonly coveredPlans: $SingleLinkAccessor<RemediationPlan>;
+    readonly schemeEntry: $SingleLinkAccessor<Isco2143SchemeEntry>;
   }
 
   export interface Props {
     /**
      *   property status: active
      *
-     *   display name: 'AssessmentDate'
+     *   display name: 'CanonicalTargetId'
      */
-    readonly assessmentDate: $PropType['timestamp'] | undefined;
-    /**
-     *   property status: active
-     *
-     *   display name: 'ContaminationLevel'
-     */
-    readonly contaminationLevel: $PropType['double'] | undefined;
+    readonly canonicalTargetId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -62,12 +58,6 @@ export namespace SiteAssessment {
     /**
      *   property status: active
      *
-     *   display name: 'EntityId'
-     */
-    readonly entityId: $PropType['string'];
-    /**
-     *   property status: active
-     *
      *   display name: 'ExecutionMode'
      */
     readonly executionMode: $PropType['string'] | undefined;
@@ -80,21 +70,39 @@ export namespace SiteAssessment {
     /**
      *   property status: active
      *
-     *   display name: 'IsContaminated'
+     *   display name: 'OntologyVerificationState'
      */
-    readonly isContaminated: $PropType['boolean'] | undefined;
+    readonly ontologyVerificationState: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'Notes'
+     *   display name: 'ReceiptId'
      */
-    readonly notes: $PropType['string'] | undefined;
+    readonly receiptId: $PropType['string'];
     /**
      *   property status: active
      *
-     *   display name: 'SiteName'
+     *   display name: 'RepositoryAnchorId'
      */
-    readonly siteName: $PropType['string'] | undefined;
+    readonly repositoryAnchorId: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'RootCid'
+     */
+    readonly rootCid: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'SchemeEntryId'
+     */
+    readonly schemeEntryId: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'StorageBackend'
+     */
+    readonly storageBackend: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -107,38 +115,44 @@ export namespace SiteAssessment {
      *   display name: 'ValidationDigest'
      */
     readonly validationDigest: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'VerifiedAt'
+     */
+    readonly verifiedAt: $PropType['timestamp'] | undefined;
   }
   export type StrictProps = Props;
 
-  export interface ObjectSet extends $ObjectSet<SiteAssessment, SiteAssessment.ObjectSet> {}
+  export interface ObjectSet extends $ObjectSet<Isco2143Receipt, Isco2143Receipt.ObjectSet> {}
 
   export type OsdkInstance<
     OPTIONS extends never | '$rid' = never,
-    K extends keyof SiteAssessment.Props = keyof SiteAssessment.Props,
-  > = $Osdk.Instance<SiteAssessment, OPTIONS, K>;
+    K extends keyof Isco2143Receipt.Props = keyof Isco2143Receipt.Props,
+  > = $Osdk.Instance<Isco2143Receipt, OPTIONS, K>;
 
   /** @deprecated use OsdkInstance */
   export type OsdkObject<
     OPTIONS extends never | '$rid' = never,
-    K extends keyof SiteAssessment.Props = keyof SiteAssessment.Props,
+    K extends keyof Isco2143Receipt.Props = keyof Isco2143Receipt.Props,
   > = OsdkInstance<OPTIONS, K>;
 }
 
-export interface SiteAssessment extends $ObjectTypeDefinition {
+export interface Isco2143Receipt extends $ObjectTypeDefinition {
   osdkMetadata: typeof $osdkMetadata;
   type: 'object';
-  apiName: 'SiteAssessment';
-  primaryKeyApiName: 'entityId';
+  apiName: 'Isco2143Receipt';
+  primaryKeyApiName: 'receiptId';
   primaryKeyType: 'string';
   __DefinitionMetadata?: {
-    objectSet: SiteAssessment.ObjectSet;
-    props: SiteAssessment.Props;
-    linksType: SiteAssessment.Links;
-    strictProps: SiteAssessment.StrictProps;
-    requiredProps: 'entityId';
-    apiName: 'SiteAssessment';
-    description: 'A logged environmental site assessment record containing measurement data and observations.';
-    displayName: 'Site Assessment';
+    objectSet: Isco2143Receipt.ObjectSet;
+    props: Isco2143Receipt.Props;
+    linksType: Isco2143Receipt.Links;
+    strictProps: Isco2143Receipt.StrictProps;
+    requiredProps: 'receiptId';
+    apiName: 'Isco2143Receipt';
+    description: 'Content-addressed CARv2 / B2 persistence receipt for ISCO-2143.';
+    displayName: 'ISCO-2143 Yataverse Receipt';
     icon: {
       type: 'blueprint';
       color: '#2D72D2';
@@ -146,30 +160,24 @@ export interface SiteAssessment extends $ObjectTypeDefinition {
     };
     implements: [];
     interfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     inverseInterfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     links: {
-      coveredPlans: $ObjectMetadata.Link<RemediationPlan, false>;
+      schemeEntry: $ObjectMetadata.Link<Isco2143SchemeEntry, false>;
     };
     pluralDisplayName: '';
-    primaryKeyApiName: 'entityId';
+    primaryKeyApiName: 'receiptId';
     primaryKeyType: 'string';
     properties: {
       /**
        *   property status: active
        *
-       *   display name: 'AssessmentDate'
+       *   display name: 'CanonicalTargetId'
        */
-      assessmentDate: $PropertyDef<'timestamp', 'nullable', 'single'>;
-      /**
-       *   property status: active
-       *
-       *   display name: 'ContaminationLevel'
-       */
-      contaminationLevel: $PropertyDef<'double', 'nullable', 'single'>;
+      canonicalTargetId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -185,12 +193,6 @@ export interface SiteAssessment extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'EntityId'
-       */
-      entityId: $PropertyDef<'string', 'non-nullable', 'single'>;
-      /**
-       *   property status: active
-       *
        *   display name: 'ExecutionMode'
        */
       executionMode: $PropertyDef<'string', 'nullable', 'single'>;
@@ -203,21 +205,39 @@ export interface SiteAssessment extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'IsContaminated'
+       *   display name: 'OntologyVerificationState'
        */
-      isContaminated: $PropertyDef<'boolean', 'nullable', 'single'>;
+      ontologyVerificationState: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'Notes'
+       *   display name: 'ReceiptId'
        */
-      notes: $PropertyDef<'string', 'nullable', 'single'>;
+      receiptId: $PropertyDef<'string', 'non-nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'SiteName'
+       *   display name: 'RepositoryAnchorId'
        */
-      siteName: $PropertyDef<'string', 'nullable', 'single'>;
+      repositoryAnchorId: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'RootCid'
+       */
+      rootCid: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'SchemeEntryId'
+       */
+      schemeEntryId: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'StorageBackend'
+       */
+      storageBackend: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -230,22 +250,28 @@ export interface SiteAssessment extends $ObjectTypeDefinition {
        *   display name: 'ValidationDigest'
        */
       validationDigest: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'VerifiedAt'
+       */
+      verifiedAt: $PropertyDef<'timestamp', 'nullable', 'single'>;
     };
-    rid: 'ri.SiteAssessment';
+    rid: 'ri.Isco2143Receipt';
     status: 'ACTIVE';
-    titleProperty: 'entityId';
+    titleProperty: 'receiptId';
     type: 'object';
     visibility: undefined;
   };
 }
 
-export const SiteAssessment = {
+export const Isco2143Receipt = {
   type: 'object',
-  apiName: 'SiteAssessment',
+  apiName: 'Isco2143Receipt',
   osdkMetadata: $osdkMetadata,
-  primaryKeyApiName: 'entityId',
+  primaryKeyApiName: 'receiptId',
   primaryKeyType: 'string',
   internalDoNotUseMetadata: {
-    rid: 'ri.SiteAssessment',
+    rid: 'ri.Isco2143Receipt',
   },
-} satisfies SiteAssessment & { internalDoNotUseMetadata: { rid: string } } as SiteAssessment;
+} satisfies Isco2143Receipt & { internalDoNotUseMetadata: { rid: string } } as Isco2143Receipt;
